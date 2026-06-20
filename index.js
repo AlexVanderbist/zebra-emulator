@@ -17,7 +17,7 @@ app.get('/default', (req, res) => {
     "uid": "Zebra ZP 500 (ZPL)",
     "provider": "com.zebra.ds.webdriver.desktop.provider.DefaultDeviceProvider",
     "name": "Zebra ZP 500 (ZPL)",
-    "connection": "driver",
+    "connection": "usb",
     "version": 3,
     "manufacturer": "Zebra Technologies"
   })
@@ -26,12 +26,16 @@ app.get('/default', (req, res) => {
 app.get('/available', (req, res) => {
   console.log('GET request for /available recieved')
   res.json({
-    "deviceList": [
+    "printer": [
       {
+        "deviceType": "printer",
         "uid": "Zebra ZP 500 (ZPL)",
-        "name": "Zebra ZP 500 (ZPL)"
-      }
-    ]
+        "provider": "com.zebra.ds.webdriver.desktop.provider.DefaultDeviceProvider",
+        "name": "Zebra ZP 500 (ZPL)",
+        "connection": "usb",
+        "version": 3,
+        "manufacturer": "Zebra Technologies"
+      }    ]
   })
 })
 
@@ -73,7 +77,7 @@ https.createServer(option, app).listen(SERVER_PORT_SSL, () => {
     console.log(
       '  TIP: If you want to preview the label you can install the Zpl Printer\n  extension from the chrome web store and set it up to listen on port ' + EXTENSION_PORT
     )
-  } else { 
+  } else {
     console.log('Chrome extension support not enabled.');
   }
   console.log('******************************************************************************\n')
