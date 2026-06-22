@@ -46,8 +46,13 @@ app.post('/read', (req, res) => {
 
 app.post('/write', (req, res) => {
   console.log('POST request for /write recieved')
-  console.log('data:', (req && req.body) ? req.body.data : '"data" missing req.body');
+  const _data = (req && req.body) ? req.body.data : '"data" missing req.body';
+  console.log('data:', _data);
   console.log('---------------------------------------\n')
+  // Flushed capture for inspection (background stdout is block-buffered).
+  try {
+    fs.appendFileSync('/tmp/zebra-writes.log', `=== WRITE @ ${new Date().toISOString()} len=${typeof _data === 'string' ? _data.length : -1} ===\n${_data}\n`);
+  } catch (e) {}
   if (process.env.CHROME_EXTENSION_ENABLED === String(true)) {
     const port = process.env.CHROME_EXTENSION_PORT ?? '9102';
     // const payload = typeof req.body.data === 'string' ? req.body.data : Buffer.from(req.body.data);
